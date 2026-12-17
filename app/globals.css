@@ -1,26 +1,380 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Class-based dark mode (toggled by adding `.dark` on <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* VillageConnect Brand Colors */
+  --color-vc-green: #498160;
+  --color-vc-green-light: #5a9a74;
+  --color-vc-green-dark: #3a6b4e;
+  --color-vc-orange: #F49C46;
+  --color-vc-orange-light: #f6b06b;
+  --color-vc-orange-dark: #e88a2e;
+  --color-vc-gold: #D8B040;
+  --color-vc-gold-light: #e0c060;
+  --color-vc-brown: #6D5736;
+  --color-vc-soft-white: #F8FAF9;
+  --color-vc-border: #e5e7eb;
+  --color-vc-muted: #6b7280;
+  --color-vc-bg: #f9fafb;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #ffffff;
+  --foreground: #111827;
+  --vc-forest: #3f7655;
+  --vc-forest-deep: #173c2b;
+  --vc-sunrise: #f4a052;
+  --vc-canvas: #f7f8f6;
+
+  /* Themed surfaces (light) */
+  --vc-page: #f7f8f6;
+  --vc-surface: #ffffff;
+  --vc-surface-muted: #f8faf8;
+  --vc-line: #e8ede8;
+  --vc-heading: #20372a;
+  --vc-body: #354139;
+  --vc-subtle: #77827a;
+}
+
+.dark {
+  --background: #0e1512;
+  --foreground: #e8efea;
+  --vc-page: #0b110e;
+  --vc-surface: #151d19;
+  --vc-surface-muted: #111815;
+  --vc-line: #27332c;
+  --vc-heading: #eaf1ec;
+  --vc-body: #cdd8d1;
+  --vc-subtle: #93a49a;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  color: #173c2b;
+  background: #f5d7b3;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--vc-forest);
+  outline-offset: 3px;
+}
+
+img {
+  vertical-align: middle;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  50% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes landing-image-drift {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.11) translate3d(-1.2%, 0.6%, 0); }
+}
+
+@keyframes landing-card-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--card-rotation, 0deg)); }
+  50% { transform: translate3d(0, -13px, 0) rotate(var(--card-rotation, 0deg)); }
+}
+
+@keyframes admin-dashboard-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes admin-chart-rise {
+  from { opacity: 0.35; transform: scaleY(0.08); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+.admin-enter {
+  animation: admin-dashboard-enter 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--admin-delay, 0ms);
+}
+
+.admin-chart-bar {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: admin-chart-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--admin-delay, 0ms);
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.5s ease-out forwards;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* Story ring gradient */
+.story-ring {
+  background: linear-gradient(45deg, #F49C46, #D8B040, #498160);
+  padding: 2.5px;
+  border-radius: 50%;
+}
+
+.story-ring-inner {
+  background: white;
+  padding: 2px;
+  border-radius: 50%;
+}
+
+/* Post card hover */
+.post-card {
+  transition: box-shadow 0.2s ease;
+}
+.post-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Button transitions */
+.btn-primary {
+  background-color: var(--color-vc-green);
+  color: white;
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  background-color: var(--color-vc-green-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(73, 129, 96, 0.3);
+}
+
+.btn-orange {
+  background-color: var(--color-vc-orange);
+  color: white;
+  transition: all 0.2s ease;
+}
+.btn-orange:hover {
+  background-color: var(--color-vc-orange-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(244, 156, 70, 0.3);
+}
+
+/* Glass effect for landing page overlay */
+.glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.landing-hero-image {
+  animation: landing-image-drift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.landing-float-card {
+  animation: landing-card-float var(--float-duration, 7s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  will-change: transform;
+}
+
+.landing-chart-bar {
+  transform-origin: center bottom;
+  animation: admin-chart-rise 850ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+html.landing-motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.landing-motion-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hide scrollbar for horizontal scroll areas */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================
+   VillageConnect motion library
+   ============================================ */
+
+@keyframes vc-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes vc-marquee-y {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
+
+@keyframes vc-orb {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -30px, 0) scale(1.07); }
+}
+
+@keyframes vc-glow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.92; transform: scale(1.08); }
+}
+
+@keyframes vc-ad-in {
+  from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes vc-ad-photo {
+  0%, 100% { transform: scale(1.08) translate3d(0, 0, 0); }
+  50% { transform: scale(1.18) translate3d(-2%, -2.5%, 0); }
+}
+
+@keyframes vc-shine {
+  from { transform: translate3d(-130%, 0, 0) rotate(8deg); }
+  to { transform: translate3d(240%, 0, 0) rotate(8deg); }
+}
+
+@keyframes vc-pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.65; }
+  70% { transform: scale(1.55); opacity: 0; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes vc-bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes vc-ticker-dot {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.animate-vc-marquee { animation: vc-marquee 38s linear infinite; }
+.animate-vc-marquee-slow { animation: vc-marquee 64s linear infinite; }
+.animate-vc-scroll-y { animation: vc-marquee-y 32s linear infinite; }
+.animate-vc-orb { animation: vc-orb 13s ease-in-out infinite; }
+.animate-vc-glow { animation: vc-glow 7s ease-in-out infinite; }
+.animate-vc-ad { animation: vc-ad-in 720ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.animate-vc-ad-photo { animation: vc-ad-photo 18s ease-in-out infinite; }
+.animate-vc-bob { animation: vc-bob 5.5s ease-in-out infinite; }
+.animate-vc-pulse-ring { animation: vc-pulse-ring 2.4s ease-out infinite; }
+.animate-vc-ticker-dot { animation: vc-ticker-dot 1.4s ease-in-out infinite; }
+
+.vc-marquee-track:hover .animate-vc-marquee,
+.vc-marquee-track:hover .animate-vc-marquee-slow,
+.vc-marquee-track:hover .animate-vc-scroll-y {
+  animation-play-state: paused;
+}
+
+.vc-shine {
+  position: relative;
+  overflow: hidden;
+}
+.vc-shine::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: 0;
+  width: 32%;
+  height: 160%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  animation: vc-shine 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(96deg, #f4a052 6%, #f4c27e 46%, #d8b040 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
